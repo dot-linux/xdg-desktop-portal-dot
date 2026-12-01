@@ -1,0 +1,10 @@
+[Unit]
+Description=Dot desktop portal
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.dot
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/xdg-desktop-portal-dot
+Restart=on-failure

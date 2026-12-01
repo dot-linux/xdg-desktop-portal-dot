@@ -8,25 +8,25 @@
 class SettingsPortal
 {
 public:
-    // `servicesConfig` is cutefish-services' settings file, read once for
+    // `servicesConfig` is dot-services' settings file, read once for
     // the dark mode until the live value arrives.
-    SettingsPortal(cutefish::base::dbus::Connection *bus, const std::string &servicesConfig);
+    SettingsPortal(dot::base::dbus::Connection *bus, const std::string &servicesConfig);
 
     bool publish();
 
     uint32_t version() const { return 1; }
 
 private:
-    void readAll(cutefish::base::dbus::MethodCall &call) const;
-    void read(cutefish::base::dbus::MethodCall &call) const;
+    void readAll(dot::base::dbus::MethodCall &call) const;
+    void read(dot::base::dbus::MethodCall &call) const;
     void setDarkMode(bool darkMode);
     void refreshAppearance();
 
-    cutefish::base::dbus::Connection *m_bus;
-    cutefish::base::dbus::Object m_object;
-    cutefish::base::dbus::Proxy m_appearance;
-    cutefish::base::dbus::Match m_darkModeChanged;
-    cutefish::base::dbus::NameWatch m_appearanceOwner;
-    cutefish::base::dbus::PendingCall m_refresh;
+    dot::base::dbus::Connection *m_bus;
+    dot::base::dbus::Object m_object;
+    dot::base::dbus::Proxy m_appearance;
+    dot::base::dbus::Match m_darkModeChanged;
+    dot::base::dbus::NameWatch m_appearanceOwner;
+    dot::base::dbus::PendingCall m_refresh;
     uint32_t m_colorScheme = 2;
 };

@@ -15,14 +15,14 @@
 #include <tuple>
 #include <vector>
 
-using namespace cutefish;
+using namespace dot;
 using base::dbus::MethodCall;
 using base::dbus::Variant;
 using base::dbus::VariantMap;
 using base::json::Value;
 
-static const std::string chooserService = "org.cutefish.FileChooser";
-static const std::string chooserPath = "/org/cutefish/FileChooser";
+static const std::string chooserService = "org.dot.FileChooser";
+static const std::string chooserPath = "/org/dot/FileChooser";
 
 static Value filterJson(const FileFilter &filter)
 {
